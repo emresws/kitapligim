@@ -237,3 +237,6 @@ def book_file(bid):
             os.replace(temp,path)
         return jsonify(ok=True)
     finally: temp.unlink(missing_ok=True)
+
+from kobo_ui import create_kobo_blueprint
+app.register_blueprint(create_kobo_blueprint(connect, DATA))

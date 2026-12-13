@@ -23,6 +23,14 @@ docker compose exec kitaplik python manage.py add-user "Arkadaşının adı"
 
 Sunucudan `http://localhost:8765`, aynı ağdaki telefondan `http://SUNUCU_IP:8765` adresini aç. Linux sunucuda IP adresini `hostname -I` ile görebilirsin. Aynı adı seçtiğin cihazlar aynı kitaplığı kullanır. **Şifresiz profil seçimi erişim kontrolü değildir:** siteye erişebilen herkes herhangi bir profili seçebilir. Bu kurulumu güvendiğin yerel ağda kullan; portu internete açma.
 
+### Kobo Clara BW (aynı Wi-Fi)
+
+Kobo Clara BW cihazında **Daha Fazla → Beta Özellikler → Web Tarayıcısı** üzerinden `http://SUNUCU_IP:8765/kobo` adresini aç.
+
+- **E-Ink arayüz:** JavaScript gerektirmeyen, 1072×1448 siyah-beyaz E-Ink ekran için kapaklı ızgara, arama, tür/sıralama filtresi ve açık/koyu tema içerir.
+- **Otomatik 1072×1448 E-Ink kapak gömme:** EPUB kitaplar indirilirken kapak görseli Kobo Clara BW'nin yerel çözünürlüğüne (`1072×1448`) ve 16 tonlu E-Ink Carta paletine uyarlanarak (`Aydınlık Detay`, `Koyu Dengeli`, `Açık Zemin` veya `Orijinal`) kitabın içine gömülür.
+- **Otomatik KEPUB (`kepubify`):** Docker imajında kurulu `kepubify` ile EPUB dosyaları anında `.kepub.epub` biçimine dönüştürülerek gönderilir ve önbellekte (`/data/kobo_cache`) saklanır. Orijinal kitap dosyaları değiştirilmez.
+
 Eşitleme için PDF/EPUB dosyalarını sunucuya yükledikten sonra **Eşitlendi** yazısını bekle. Çevrimdışı değişiklikler yeniden bağlanınca gönderilir. Telefonda düz HTTP ile site sekmesini kapattıktan sonra tamamen çevrimdışı yeniden açılış garanti edilmez. Önceden indirdiğin kitapları, mevcut sekme açıkken bağlantı kesilse de okuyabilirsin.
 
 ### Mevcut ZIP kurulumunu repoya bağla (bir kez)
